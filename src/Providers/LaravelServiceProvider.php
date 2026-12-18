@@ -127,8 +127,9 @@ class LaravelServiceProvider extends ServiceProvider {
                     continue;
                 }
 
-                if (is_array($value) or is_array($base[$key])) {
-                    $base[$key] = $this->array_merge_recursive_distinct($base[$key], $append[$key]);
+                $current = $base[$key] ?? null;
+                if (is_array($value) or is_array($current)) {
+                    $base[$key] = $this->array_merge_recursive_distinct($current, $value);
                 } else if (is_numeric($key)) {
                     if (!in_array($value, $base)) $base[] = $value;
                 } else {
